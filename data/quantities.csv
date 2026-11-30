@@ -24,3 +24,14 @@ carbon_dioxide_concentration_mean,Mean atmospheric carbon dioxide concentration 
 urine_recovery,Share of urine recycled inside the system,percent
 solid_waste_recovery,Share of solid waste recycled inside the system,percent
 food_regeneration,Share of crew food regenerated inside the system with basis as stated by the source,percent
+oxygen_consumption_per_feed,Oxygen consumed per unit mass of feed,kg/kg
+carbon_dioxide_per_oxygen,Carbon dioxide produced per unit mass of oxygen consumed,g/g
+suspended_solids_per_feed,Total suspended solids produced per unit mass of feed on a dry matter basis,kg/kg
+nitrogen_per_protein,Nitrogen content of protein,g/g
+tan_per_nitrogen,Total ammonia nitrogen expressed per unit of nitrogen,g/g
+concentration_n,Nitrogen concentration of a nutrient solution,mg/L
+concentration_k,Potassium concentration of a nutrient solution,mg/L
+concentration_ca,Calcium concentration of a nutrient solution,mg/L
+concentration_p,Phosphorus concentration of a nutrient solution,mg/L
+concentration_s,Sulfur concentration of a nutrient solution,mg/L
+concentration_mg,Magnesium concentration of a nutrient solution,mg/L

@@ -1,0 +1,362 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Minimum information about a recirculating aquaculture experiment, draft 0.1",
+ "description": "Every item is either reported with a value or explicitly marked not_reported.",
+ "$defs": {
+  "numeric_item": {
+   "oneOf": [
+    {
+     "type": "object",
+     "required": [
+      "status",
+      "value",
+      "unit"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "status": {
+       "const": "reported"
+      },
+      "value": {
+       "type": "number"
+      },
+      "unit": {
+       "type": "string",
+       "minLength": 1
+      },
+      "method": {
+       "type": "string"
+      },
+      "uncertainty": {
+       "type": "number",
+       "minimum": 0
+      },
+      "basis": {
+       "type": "string"
+      },
+      "locator": {
+       "type": "string"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "status"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "status": {
+       "enum": [
+        "not_reported",
+        "not_extracted"
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  },
+  "text_item": {
+   "oneOf": [
+    {
+     "type": "object",
+     "required": [
+      "status",
+      "text"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "status": {
+       "const": "reported"
+      },
+      "text": {
+       "type": "string",
+       "minLength": 1
+      },
+      "locator": {
+       "type": "string"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "status"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "status": {
+       "enum": [
+        "not_reported",
+        "not_extracted"
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "type": "object",
+ "required": [
+  "standard",
+  "standard_version",
+  "sources",
+  "system",
+  "stock",
+  "feed",
+  "treatment",
+  "water_quality",
+  "performance",
+  "resources",
+  "methods",
+  "data_availability"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "standard": {
+   "const": "ras"
+  },
+  "standard_version": {
+   "const": "0.1"
+  },
+  "sources": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "citation"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "citation": {
+      "type": "string",
+      "minLength": 1
+     },
+     "doi": {
+      "type": "string"
+     },
+     "url": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "system": {
+   "type": "object",
+   "required": [
+    "name",
+    "institution",
+    "country",
+    "culture_volume",
+    "total_volume",
+    "water_exchange"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "name": {
+     "type": "string",
+     "minLength": 1
+    },
+    "institution": {
+     "type": "string",
+     "minLength": 1
+    },
+    "country": {
+     "type": "string",
+     "minLength": 1
+    },
+    "culture_volume": {
+     "$ref": "#/$defs/numeric_item"
+    },
+    "total_volume": {
+     "$ref": "#/$defs/numeric_item"
+    },
+    "water_exchange": {
+     "$ref": "#/$defs/numeric_item"
+    }
+   }
+  },
+  "stock": {
+   "type": "object",
+   "required": [
+    "species",
+    "stocking_density",
+    "initial_weight",
+    "final_weight",
+    "mortality"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "species": {
+     "$ref": "#/$defs/text_item"
+    },
+    "stocking_density": {
+     "$ref": "#/$defs/numeric_item"
+    },
+    "initial_weight": {
+     "$ref": "#/$defs/numeric_item"
+    },
+    "final_weight": {
+     "$ref": "#/$defs/numeric_item"
+    },
+    "mortality": {
+     "$ref": "#/$defs/numeric_item"
+    }
+   }
+  },
+  "feed": {
+   "type": "object",
+   "required": [
+    "feed_rate",
+    "protein_content",
+    "feed_type"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "feed_rate": {
+     "$ref": "#/$defs/numeric_item"
+    },
+    "protein_content": {
+     "$ref": "#/$defs/numeric_item"
+    },
+    "feed_type": {
+     "$ref": "#/$defs/text_item"
+    }
+   }
+  },
+  "treatment": {
+   "type": "object",
+   "required": [
+    "biofilter_type",
+    "biofilter_media",
+    "media_volume",
+    "solids_removal",
+    "oxygenation"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "biofilter_type": {
+     "$ref": "#/$defs/text_item"
+    },
+    "biofilter_media": {
+     "$ref": "#/$defs/text_item"
+    },
+    "media_volume": {
+     "$ref": "#/$defs/numeric_item"
+    },
+    "solids_removal": {
+     "$ref": "#/$defs/text_item"
+    },
+    "oxygenation": {
+     "$ref": "#/$defs/text_item"
+    }
+   }
+  },
+  "water_quality": {
+   "type": "object",
+   "required": [
+    "temperature",
+    "total_ammonia_nitrogen",
+    "nitrite_nitrogen",
+    "nitrate_nitrogen",
+    "dissolved_oxygen",
+    "ph",
+    "alkalinity",
+    "carbon_dioxide"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "temperature": {
+     "$ref": "#/$defs/numeric_item"
+    },
+    "total_ammonia_nitrogen": {
+     "$ref": "#/$defs/numeric_item"
+    },
+    "nitrite_nitrogen": {
+     "$ref": "#/$defs/numeric_item"
+    },
+    "nitrate_nitrogen": {
+     "$ref": "#/$defs/numeric_item"
+    },
+    "dissolved_oxygen": {
+     "$ref": "#/$defs/numeric_item"
+    },
+    "ph": {
+     "$ref": "#/$defs/numeric_item"
+    },
+    "alkalinity": {
+     "$ref": "#/$defs/numeric_item"
+    },
+    "carbon_dioxide": {
+     "$ref": "#/$defs/numeric_item"
+    }
+   }
+  },
+  "performance": {
+   "type": "object",
+   "required": [
+    "duration",
+    "feed_conversion_ratio",
+    "specific_growth_rate"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "duration": {
+     "$ref": "#/$defs/numeric_item"
+    },
+    "feed_conversion_ratio": {
+     "$ref": "#/$defs/numeric_item"
+    },
+    "specific_growth_rate": {
+     "$ref": "#/$defs/numeric_item"
+    }
+   }
+  },
+  "resources": {
+   "type": "object",
+   "required": [
+    "energy_use",
+    "water_use"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "energy_use": {
+     "$ref": "#/$defs/numeric_item"
+    },
+    "water_use": {
+     "$ref": "#/$defs/numeric_item"
+    }
+   }
+  },
+  "methods": {
+   "type": "object",
+   "required": [
+    "measurement_methods",
+    "uncertainty_treatment",
+    "replication"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "measurement_methods": {
+     "$ref": "#/$defs/text_item"
+    },
+    "uncertainty_treatment": {
+     "$ref": "#/$defs/text_item"
+    },
+    "replication": {
+     "$ref": "#/$defs/text_item"
+    }
+   }
+  },
+  "data_availability": {
+   "$ref": "#/$defs/text_item"
+  }
+ }
+}

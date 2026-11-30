@@ -24,13 +24,14 @@ SCHEMA: dict[str, dict[str, bool]] = {
     "experiments": {"experiment_id": True, "facility_id": True, "name": True, "duration_days": False,
                     "crew_size": False, "source_id": True, "locator": True, "notes": False},
     "crops": {"crop_id": True, "common_name": True, "scientific_name": True},
+    "processes": {"process_id": True, "name": True, "category": True},
     "quantities": {"quantity": True, "definition": True, "allowed_units": True},
     "measurements": {"measurement_id": True, "entity_type": True, "entity_id": True, "quantity": True,
                      "value": True, "unit": True, "basis": False, "source_id": True, "locator": True,
                      "verification": True, "extracted_on": True, "notes": False},
 }
 ID_PATTERN = {"sources": ("source_id", r"S\d{3,}"), "facilities": ("facility_id", r"F\d{3,}"),
-              "experiments": ("experiment_id", r"E\d{3,}"), "crops": ("crop_id", r"C\d{3,}"), "measurements": ("measurement_id", r"M\d{4,}"),
+              "experiments": ("experiment_id", r"E\d{3,}"), "crops": ("crop_id", r"C\d{3,}"), "processes": ("process_id", r"P\d{3,}"), "measurements": ("measurement_id", r"M\d{4,}"),
               "quantities": ("quantity", r"[a-z][a-z0-9_]*")}
 SOURCE_TYPES = {"primary", "review", "perspective", "encyclopedia", "report", "thesis", "dataset", "presentation"}
 # complete: full citation confirmed. doi_only: identifier only.
@@ -40,7 +41,7 @@ BIB_STATUS = {"complete", "doi_only", "incomplete"}
 # automated reads agree. human_checked: a person compared the row with the source.
 VERIFICATION = {"machine_extracted", "machine_verified", "human_checked", "author_confirmed"}
 HUMAN_LEVELS = {"human_checked", "author_confirmed"}
-ENTITY_TYPES = {"facility": "facilities", "experiment": "experiments", "crop": "crops"}
+ENTITY_TYPES = {"facility": "facilities", "experiment": "experiments", "crop": "crops", "process": "processes"}
 
 
 def read_table(path: Path) -> tuple[list[str], list[dict[str, str]]]:

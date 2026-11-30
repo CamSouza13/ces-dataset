@@ -89,3 +89,34 @@ def test_committed_site_is_current():
         ids = [r["measurement_id"] for r in csv.DictReader(fh)]
     for mid in ids:
         assert mid in committed
+
+
+@pytest.mark.parametrize("name, items", [("hydroponic", 27), ("ras", 33), ("aquaponic", 27)])
+def test_variant_templates_are_valid_and_empty(name, items):
+    template = json.loads((ROOT / "standard" / "templates" / f"{name}.template.json").read_text())
+    errors, summary = check(template)
+    assert errors == []
+    assert summary["total"] == items
+    assert summary["reported"] == 0
+
+
+def test_variant_report_with_values_scores_and_validates():
+    report = json.loads((ROOT / "standard" / "templates" / "ras.template.json").read_text())
+    report["feed"]["feed_rate"] = {"status": "reported", "value": 60, "unit": "kg/day"}
+    report["treatment"]["biofilter_type"] = {"status": "reported", "text": "moving bed"}
+    errors, summary = check(report, strict=True)
+    assert errors == [] and summary["reported"] == 2
+    report["feed"]["feed_rate"] = {"status": "reported", "value": "sixty", "unit": "kg/day"}
+    assert check(report)[0]
+
+
+def test_unknown_standard_is_rejected():
+    errors, _ = check({"standard": "mushroom"})
+    assert errors and "unknown standard" in errors[0]
+
+
+def test_process_measurements_are_in_the_portal(tmp_path):
+    out = tmp_path / "index.html"
+    data = build(ROOT / "data", out, "2026-11-29")
+    assert len(data["processes"]) == 6
+    assert any(m["entity_type"] == "process" for m in data["measurements"])

@@ -1,0 +1,107 @@
+{
+ "standard": "hydroponic",
+ "standard_version": "0.1",
+ "sources": [
+  {
+   "citation": "Citation of the study being reported."
+  }
+ ],
+ "system": {
+  "name": "Not stated",
+  "institution": "Not stated",
+  "country": "Not stated",
+  "system_type": {
+   "status": "not_reported"
+  },
+  "growing_area": {
+   "status": "not_reported"
+  },
+  "solution_volume": {
+   "status": "not_reported"
+  }
+ },
+ "environment": {
+  "air_temperature": {
+   "status": "not_reported"
+  },
+  "relative_humidity": {
+   "status": "not_reported"
+  },
+  "carbon_dioxide": {
+   "status": "not_reported"
+  },
+  "photoperiod": {
+   "status": "not_reported"
+  },
+  "ppfd": {
+   "status": "not_reported"
+  },
+  "light_source": {
+   "status": "not_reported"
+  }
+ },
+ "nutrient_solution": {
+  "recipe": {
+   "status": "not_reported"
+  },
+  "electrical_conductivity": {
+   "status": "not_reported"
+  },
+  "ph": {
+   "status": "not_reported"
+  },
+  "replacement_policy": {
+   "status": "not_reported"
+  },
+  "water_source": {
+   "status": "not_reported"
+  }
+ },
+ "crop": {
+  "species_and_cultivar": {
+   "status": "not_reported"
+  },
+  "planting_density": {
+   "status": "not_reported"
+  },
+  "cycle_length": {
+   "status": "not_reported"
+  }
+ },
+ "yield": {
+  "fresh_yield": {
+   "status": "not_reported"
+  },
+  "dry_yield": {
+   "status": "not_reported"
+  },
+  "harvest_index": {
+   "status": "not_reported"
+  }
+ },
+ "resources": {
+  "water_use": {
+   "status": "not_reported"
+  },
+  "energy_use": {
+   "status": "not_reported"
+  },
+  "nutrient_use": {
+   "status": "not_reported"
+  }
+ },
+ "methods": {
+  "measurement_methods": {
+   "status": "not_reported"
+  },
+  "uncertainty_treatment": {
+   "status": "not_reported"
+  },
+  "replication": {
+   "status": "not_reported"
+  }
+ },
+ "data_availability": {
+  "status": "not_reported"
+ }
+}

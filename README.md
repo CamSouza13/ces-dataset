@@ -2,7 +2,7 @@
 
 Source-tracked tables of facility attributes and experiment results from closed ecological system and bioregenerative life support studies.
 
-Status: scaffold with seed records. The data cover 7 facilities, 5 experiments, 5 crops, and 41 measurements from 8 sources. All values were read from the sources by an automated tool on 2026-11-29. Twenty-seven were confirmed by a second independent automated read (`machine_verified`). Fourteen have a single read (`machine_extracted`). None has been checked by a person against the source document. Complete that check before citing the values.
+Status: scaffold with seed records. The data cover 7 facilities, 5 experiments, 5 crops, 6 processes, and 55 measurements from 11 sources. All values were read from the sources by an automated tool on 2026-11-29. Forty-one were confirmed by a second independent automated read (`machine_verified`). Fourteen have a single read (`machine_extracted`). None has been checked by a person against the source document. Complete that check before citing the values.
 
 ## Contents
 
@@ -11,7 +11,7 @@ Status: scaffold with seed records. The data cover 7 facilities, 5 experiments, 
 | `data/` | The dataset: six CSV tables |
 | `tools/validate.py` | Integrity checks for the tables |
 | `tools/build_site.py` | Builds the static data portal in `docs/index.html` |
-| `standard/` | MI-CES, a draft minimum-information checklist for closed-system experiments, with a JSON Schema and an example |
+| `standard/` | Draft minimum-information checklists for closed ecological system, hydroponic, recirculating aquaculture, and aquaponic experiments, with JSON Schemas |
 | `tools/check_report.py` | Validates and scores a MI-CES report |
 
 ## Tables
@@ -22,6 +22,7 @@ Status: scaffold with seed records. The data cover 7 facilities, 5 experiments, 
 | `data/facilities.csv` | physical facility | `facility_id` |
 | `data/experiments.csv` | closure experiment or test | `experiment_id` |
 | `data/crops.csv` | crop species | `crop_id` |
+| `data/processes.csv` | process or reference solution, such as fish respiration or a nutrient recipe | `process_id` |
 | `data/quantities.csv` | measurable quantity and its allowed units | `quantity` |
 | `data/measurements.csv` | reported value | `measurement_id` |
 
@@ -29,7 +30,7 @@ Every facility, experiment, and measurement row carries a `source_id` and a `loc
 
 ### `measurements.csv` fields
 
-- `entity_type`, `entity_id`: the facility, experiment, or crop the value describes.
+- `entity_type`, `entity_id`: the facility, experiment, crop, or process the value describes.
 - `quantity`, `value`, `unit`: the unit must be listed for that quantity in `quantities.csv`.
 - `basis`: averaging or normalization basis, when the source gives one.
 - `verification`: `machine_extracted` (one automated read), `machine_verified` (two independent automated reads agree), `human_checked`, or `author_confirmed`.
@@ -38,7 +39,7 @@ Every facility, experiment, and measurement row carries a `source_id` and a `loc
 ### `sources.csv` fields
 
 - `source_type`: `primary`, `review`, `perspective`, `encyclopedia`, `report`, `thesis`, `dataset`, or `presentation`.
-- `bibliographic_status`: `complete`, `incomplete` (author list not confirmed), or `doi_only`. All eight seed sources are `complete`.
+- `bibliographic_status`: `complete`, `incomplete` (author list not confirmed), or `doi_only`. All eleven seed sources are `complete`.
 
 ## Validate
 

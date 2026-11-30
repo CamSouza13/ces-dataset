@@ -1,0 +1,7 @@
+process_id,name,category
+P001,Fish respiration in a recirculating system,aquaculture
+P002,Nitrifying bacteria in a recirculating system,aquaculture
+P003,Heterotrophic bacteria in a recirculating system,aquaculture
+P004,Whole recirculating system,aquaculture
+P005,Feed nitrogen conversion in fish culture,aquaculture
+P006,Hoagland nutrient solution,nutrient solution

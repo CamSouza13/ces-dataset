@@ -1,0 +1,107 @@
+{
+ "standard": "aquaponic",
+ "standard_version": "0.1",
+ "sources": [
+  {
+   "citation": "Citation of the study being reported."
+  }
+ ],
+ "system": {
+  "name": "Not stated",
+  "institution": "Not stated",
+  "country": "Not stated",
+  "coupling": {
+   "status": "not_reported"
+  },
+  "fish_volume": {
+   "status": "not_reported"
+  },
+  "plant_area": {
+   "status": "not_reported"
+  },
+  "hydroponic_type": {
+   "status": "not_reported"
+  }
+ },
+ "fish": {
+  "species": {
+   "status": "not_reported"
+  },
+  "stocking_density": {
+   "status": "not_reported"
+  },
+  "feed_rate": {
+   "status": "not_reported"
+  },
+  "protein_content": {
+   "status": "not_reported"
+  },
+  "feed_conversion_ratio": {
+   "status": "not_reported"
+  }
+ },
+ "plants": {
+  "species_and_cultivar": {
+   "status": "not_reported"
+  },
+  "planting_density": {
+   "status": "not_reported"
+  },
+  "yield": {
+   "status": "not_reported"
+  }
+ },
+ "coupling_metrics": {
+  "feed_per_plant_area": {
+   "status": "not_reported"
+  },
+  "water_exchange": {
+   "status": "not_reported"
+  },
+  "nutrient_supplementation": {
+   "status": "not_reported"
+  }
+ },
+ "water_quality": {
+  "total_ammonia_nitrogen": {
+   "status": "not_reported"
+  },
+  "nitrite_nitrogen": {
+   "status": "not_reported"
+  },
+  "nitrate_nitrogen": {
+   "status": "not_reported"
+  },
+  "ph": {
+   "status": "not_reported"
+  },
+  "dissolved_oxygen": {
+   "status": "not_reported"
+  },
+  "electrical_conductivity": {
+   "status": "not_reported"
+  }
+ },
+ "nutrient_budget": {
+  "nitrogen": {
+   "status": "not_reported"
+  },
+  "phosphorus": {
+   "status": "not_reported"
+  }
+ },
+ "methods": {
+  "measurement_methods": {
+   "status": "not_reported"
+  },
+  "uncertainty_treatment": {
+   "status": "not_reported"
+  },
+  "replication": {
+   "status": "not_reported"
+  }
+ },
+ "data_availability": {
+  "status": "not_reported"
+ }
+}

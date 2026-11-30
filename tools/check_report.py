@@ -3,6 +3,10 @@
 
 Usage: python tools/check_report.py report.json [--strict]
 
+The schema is chosen from the report's "standard" field: hydroponic, ras, or
+aquaponic. A report without that field is checked as a closed ecological
+system (MI-CES) report.
+
 Exit status is 0 when the report is valid. With --strict, any item marked
 not_extracted is an error.
 """
@@ -14,7 +18,9 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
-SCHEMA_PATH = Path(__file__).resolve().parent.parent / "standard" / "report.schema.json"
+STANDARD_DIR = Path(__file__).resolve().parent.parent / "standard"
+SCHEMAS = {None: "report.schema.json", "hydroponic": "hydroponic.schema.json", "ras": "ras.schema.json",
+           "aquaponic": "aquaponic.schema.json"}
 
 
 def _items(node, path=""):
@@ -28,11 +34,15 @@ def _items(node, path=""):
 
 
 def check(report: dict, strict: bool = False) -> tuple[list[str], dict]:
-    schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+    name = report.get("standard")
+    if name not in SCHEMAS:
+        return [f"unknown standard {name!r}; expected one of {sorted(k for k in SCHEMAS if k)}"], {
+            "total": 0, "reported": 0, "not_reported": 0, "not_extracted": 0, "completeness": 0.0, "missing": []}
+    schema = json.loads((STANDARD_DIR / SCHEMAS[name]).read_text(encoding="utf-8"))
     validator = Draft202012Validator(schema)
     errors = [f"{'/'.join(str(p) for p in e.absolute_path) or '(root)'}: {e.message}"
               for e in sorted(validator.iter_errors(report), key=lambda e: list(e.absolute_path))]
-    items = list(_items({k: v for k, v in report.items() if k not in ("standard_version", "sources")}))
+    items = list(_items({k: v for k, v in report.items() if k not in ("standard", "standard_version", "sources")}))
     counts = {"reported": 0, "not_reported": 0, "not_extracted": 0}
     missing = []
     for path, item in items:

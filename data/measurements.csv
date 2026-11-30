@@ -40,3 +40,17 @@ M0038,experiment,E001,urine_recovery,99.7,percent,whole experiment,S001,Section 
 M0039,experiment,E001,solid_waste_recovery,67,percent,whole experiment,S001,Section 3.6,machine_extracted,2026-11-29,
 M0040,facility,F003,total_volume,315,m3,,S008,Abstract,machine_extracted,2026-11-29,The indexed abstract prints the unit as m2.
 M0041,experiment,E005,food_regeneration,55,percent,whole experiment,S006,Abstract,machine_verified,2026-11-29,Basis not stated in the abstract.
+M0042,process,P001,oxygen_consumption_per_feed,0.25,kg/kg,design value,S009,Oxygen production term,machine_verified,2026-11-29,
+M0043,process,P002,oxygen_consumption_per_feed,0.12,kg/kg,design value,S009,Oxygen production term,machine_verified,2026-11-29,
+M0044,process,P003,oxygen_consumption_per_feed,0.13,kg/kg,design value,S009,Oxygen production term,machine_verified,2026-11-29,The source states that this rises when solids removal is poor.
+M0045,process,P004,oxygen_consumption_per_feed,0.5,kg/kg,"design value; sum of fish and bacterial terms",S009,Oxygen production term,machine_verified,2026-11-29,
+M0046,process,P004,carbon_dioxide_per_oxygen,1.375,g/g,ratio of molar masses,S009,Carbon dioxide production term,machine_verified,2026-11-29,
+M0047,process,P004,suspended_solids_per_feed,0.25,kg/kg,dry matter basis,S009,Solids production term,machine_verified,2026-11-29,Source range 0.20 to 0.40.
+M0048,process,P005,nitrogen_per_protein,0.16,g/g,,S010,Worked example,machine_verified,2026-11-29,
+M0049,process,P005,tan_per_nitrogen,1.2,g/g,,S010,Worked example,machine_verified,2026-11-29,
+M0050,process,P006,concentration_n,210,mg/L,,S011,Element concentration list,machine_verified,2026-11-29,
+M0051,process,P006,concentration_k,235,mg/L,,S011,Element concentration list,machine_verified,2026-11-29,
+M0052,process,P006,concentration_ca,200,mg/L,solution (1),S011,Element concentration list,machine_verified,2026-11-29,Solution (2) is listed at 160.
+M0053,process,P006,concentration_p,31,mg/L,,S011,Element concentration list,machine_verified,2026-11-29,
+M0054,process,P006,concentration_s,64,mg/L,,S011,Element concentration list,machine_verified,2026-11-29,
+M0055,process,P006,concentration_mg,48.6,mg/L,,S011,Element concentration list,machine_verified,2026-11-29,Some summaries round this to 48.

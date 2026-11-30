@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TABLES = ("sources", "facilities", "experiments", "crops", "quantities", "measurements")
+TABLES = ("sources", "facilities", "experiments", "crops", "processes", "quantities", "measurements")
 
 PAGE = """<!DOCTYPE html>
 <html lang="en">
@@ -47,7 +47,7 @@ PAGE = """<!DOCTYPE html>
 <div id="summary"></div>
 <p class="note">__NOTE__</p>
 <div class="controls">
-  <input type="search" id="q" placeholder="Search facility, experiment, crop, quantity" aria-label="Search">
+  <input type="search" id="q" placeholder="Search facility, experiment, crop, process, quantity" aria-label="Search">
   <select id="etype" aria-label="Entity type"><option value="">All entity types</option></select>
   <select id="quantity" aria-label="Quantity"><option value="">All quantities</option></select>
   <select id="verif" aria-label="Verification"><option value="">Any verification</option></select>
@@ -66,6 +66,7 @@ const names = {};
 for (const f of D.facilities) names["facility:" + f.facility_id] = f.name;
 for (const e of D.experiments) names["experiment:" + e.experiment_id] = e.name;
 for (const c of D.crops) names["crop:" + c.crop_id] = c.common_name + " (" + c.scientific_name + ")";
+for (const p of D.processes) names["process:" + p.process_id] = p.name;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function fill(id, values) {
   const el = document.getElementById(id);
@@ -76,7 +77,7 @@ fill("quantity", D.measurements.map(m => m.quantity));
 fill("verif", D.measurements.map(m => m.verification));
 document.getElementById("summary").textContent =
   D.measurements.length + " measurements, " + D.facilities.length + " facilities, " + D.experiments.length +
-  " experiments, " + D.crops.length + " crops, " + D.sources.length + " sources.";
+  " experiments, " + D.crops.length + " crops, " + D.processes.length + " processes, " + D.sources.length + " sources.";
 function render() {
   const q = document.getElementById("q").value.trim().toLowerCase();
   const et = document.getElementById("etype").value, qu = document.getElementById("quantity").value, ve = document.getElementById("verif").value;

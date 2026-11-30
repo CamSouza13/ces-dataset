@@ -1,0 +1,127 @@
+{
+ "standard": "ras",
+ "standard_version": "0.1",
+ "sources": [
+  {
+   "citation": "Citation of the study being reported."
+  }
+ ],
+ "system": {
+  "name": "Not stated",
+  "institution": "Not stated",
+  "country": "Not stated",
+  "culture_volume": {
+   "status": "not_reported"
+  },
+  "total_volume": {
+   "status": "not_reported"
+  },
+  "water_exchange": {
+   "status": "not_reported"
+  }
+ },
+ "stock": {
+  "species": {
+   "status": "not_reported"
+  },
+  "stocking_density": {
+   "status": "not_reported"
+  },
+  "initial_weight": {
+   "status": "not_reported"
+  },
+  "final_weight": {
+   "status": "not_reported"
+  },
+  "mortality": {
+   "status": "not_reported"
+  }
+ },
+ "feed": {
+  "feed_rate": {
+   "status": "not_reported"
+  },
+  "protein_content": {
+   "status": "not_reported"
+  },
+  "feed_type": {
+   "status": "not_reported"
+  }
+ },
+ "treatment": {
+  "biofilter_type": {
+   "status": "not_reported"
+  },
+  "biofilter_media": {
+   "status": "not_reported"
+  },
+  "media_volume": {
+   "status": "not_reported"
+  },
+  "solids_removal": {
+   "status": "not_reported"
+  },
+  "oxygenation": {
+   "status": "not_reported"
+  }
+ },
+ "water_quality": {
+  "temperature": {
+   "status": "not_reported"
+  },
+  "total_ammonia_nitrogen": {
+   "status": "not_reported"
+  },
+  "nitrite_nitrogen": {
+   "status": "not_reported"
+  },
+  "nitrate_nitrogen": {
+   "status": "not_reported"
+  },
+  "dissolved_oxygen": {
+   "status": "not_reported"
+  },
+  "ph": {
+   "status": "not_reported"
+  },
+  "alkalinity": {
+   "status": "not_reported"
+  },
+  "carbon_dioxide": {
+   "status": "not_reported"
+  }
+ },
+ "performance": {
+  "duration": {
+   "status": "not_reported"
+  },
+  "feed_conversion_ratio": {
+   "status": "not_reported"
+  },
+  "specific_growth_rate": {
+   "status": "not_reported"
+  }
+ },
+ "resources": {
+  "energy_use": {
+   "status": "not_reported"
+  },
+  "water_use": {
+   "status": "not_reported"
+  }
+ },
+ "methods": {
+  "measurement_methods": {
+   "status": "not_reported"
+  },
+  "uncertainty_treatment": {
+   "status": "not_reported"
+  },
+  "replication": {
+   "status": "not_reported"
+  }
+ },
+ "data_availability": {
+  "status": "not_reported"
+ }
+}
