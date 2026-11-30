@@ -2,7 +2,17 @@
 
 Source-tracked tables of facility attributes and experiment results from closed ecological system and bioregenerative life support studies.
 
-Status: scaffold with seed records. The schema, controlled vocabulary, and validator are complete. The data cover 6 facilities, 3 experiments, and 17 measurements from 3 sources. All 17 measurements were read from the sources by an automated tool on 2026-11-29. Sixteen were confirmed by a second independent automated read and are marked `machine_verified`. One (the Biosphere 2 peak energy input) has a single read and stays `machine_extracted`. None has been checked by a person against the source document. Complete that check before citing the values.
+Status: scaffold with seed records. The data cover 7 facilities, 5 experiments, 5 crops, and 41 measurements from 8 sources. All values were read from the sources by an automated tool on 2026-11-29. Twenty-seven were confirmed by a second independent automated read (`machine_verified`). Fourteen have a single read (`machine_extracted`). None has been checked by a person against the source document. Complete that check before citing the values.
+
+## Contents
+
+| Path | Purpose |
+|---|---|
+| `data/` | The dataset: six CSV tables |
+| `tools/validate.py` | Integrity checks for the tables |
+| `tools/build_site.py` | Builds the static data portal in `docs/index.html` |
+| `standard/` | MI-CES, a draft minimum-information checklist for closed-system experiments, with a JSON Schema and an example |
+| `tools/check_report.py` | Validates and scores a MI-CES report |
 
 ## Tables
 
@@ -11,6 +21,7 @@ Status: scaffold with seed records. The schema, controlled vocabulary, and valid
 | `data/sources.csv` | publication or web source | `source_id` |
 | `data/facilities.csv` | physical facility | `facility_id` |
 | `data/experiments.csv` | closure experiment or test | `experiment_id` |
+| `data/crops.csv` | crop species | `crop_id` |
 | `data/quantities.csv` | measurable quantity and its allowed units | `quantity` |
 | `data/measurements.csv` | reported value | `measurement_id` |
 
@@ -18,7 +29,7 @@ Every facility, experiment, and measurement row carries a `source_id` and a `loc
 
 ### `measurements.csv` fields
 
-- `entity_type`, `entity_id`: the facility or experiment the value describes.
+- `entity_type`, `entity_id`: the facility, experiment, or crop the value describes.
 - `quantity`, `value`, `unit`: the unit must be listed for that quantity in `quantities.csv`.
 - `basis`: averaging or normalization basis, when the source gives one.
 - `verification`: `machine_extracted` (one automated read), `machine_verified` (two independent automated reads agree), `human_checked`, or `author_confirmed`.
@@ -26,19 +37,27 @@ Every facility, experiment, and measurement row carries a `source_id` and a `loc
 
 ### `sources.csv` fields
 
-- `source_type`: `primary`, `review`, `perspective`, `encyclopedia`, `report`, `thesis`, or `dataset`.
-- `bibliographic_status`: `complete` or `doi_only`. All three seed sources are `complete`.
+- `source_type`: `primary`, `review`, `perspective`, `encyclopedia`, `report`, `thesis`, `dataset`, or `presentation`.
+- `bibliographic_status`: `complete`, `incomplete` (author list not confirmed), or `doi_only`. All eight seed sources are `complete`.
 
 ## Validate
 
 ```
 python tools/validate.py
+python tools/build_site.py
 pytest
 ```
 
-The validator needs only the Python standard library. It checks headers, required fields, identifier formats, referential integrity, units against the vocabulary, numeric values, and dates. It warns about incomplete citations and unchecked records.
+The validator and site builder need only the Python standard library. The report checker and its tests need `jsonschema`. It checks headers, required fields, identifier formats, referential integrity, units against the vocabulary, numeric values, and dates. It warns about incomplete citations and unchecked records.
+
+## Data portal
+
+`docs/index.html` is a single self-contained page with search and filters over every measurement. Open it locally, or serve it with GitHub Pages from the `docs/` folder once the repository is public.
 
 ## Adding records
+
+See `CONTRIBUTING.md` for the full rules.
+
 
 1. Add the source to `sources.csv`.
 2. Add the facility and experiment if they are new.
@@ -51,7 +70,7 @@ Prefer primary sources. Record a value from a review or encyclopedia only until 
 
 ## Coverage gaps
 
-No flux or inventory data are recorded yet for BIOS-3, Biosphere 2, CEEF, the MELiSSA Pilot Plant, or the LMLSTP. Elemental inventories (C, N, P) are not yet in the vocabulary. Lunar Palace 365 is recorded from version 1 of its preprint, and any later peer-reviewed version has not been checked.
+No flux or inventory data are recorded yet for Biosphere 2, CEEF, the MELiSSA Pilot Plant, or the LMLSTP. BIOS-3 has one facility value and one experiment. Elemental inventories (C, N, P) are not yet in the vocabulary. Lunar Palace 365 is recorded from version 1 of its preprint, and any later peer-reviewed version has not been checked.
 
 ## License
 

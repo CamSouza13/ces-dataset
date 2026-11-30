@@ -1,0 +1,140 @@
+{
+ "standard_version": "0.1",
+ "sources": [
+  {
+   "citation": "Fu, Y., Yi, Z., Du, Y., Liu, H., Xie, B., and Liu, H. Establishment of a closed artificial ecosystem to ensure human long-term survival on the moon. bioRxiv preprint, version 1, posted 2021-01-14.",
+   "doi": "10.1101/2021.01.12.426282"
+  }
+ ],
+ "facility": {
+  "name": "Lunar Palace 1",
+  "institution": "Beihang University",
+  "country": "China",
+  "enclosed_volume": {
+   "status": "reported",
+   "value": 500,
+   "unit": "m3",
+   "locator": "Section 2.1"
+  },
+  "floor_area": {
+   "status": "reported",
+   "value": 160,
+   "unit": "m2",
+   "locator": "Section 2.1"
+  },
+  "leak_rate": {
+   "status": "reported",
+   "value": 0.043,
+   "unit": "percent/day",
+   "basis": "at normal pressure",
+   "locator": "Section 2.1"
+  },
+  "atmosphere": {
+   "status": "reported",
+   "text": "Observed oxygen 20.11 to 21.52 percent (mean 20.71) and carbon dioxide 246 to 4131 ppm (mean 1241). Pressure and setpoints are not stated.",
+   "locator": "Section 3.1.1"
+  }
+ },
+ "experiment": {
+  "name": "Lunar Palace 365",
+  "duration": {
+   "status": "reported",
+   "value": 370,
+   "unit": "day",
+   "locator": "Abstract"
+  },
+  "dates": {
+   "status": "not_reported",
+   "note": "Phase lengths are given, calendar dates are not. Based on one automated read of version 1 of the preprint."
+  },
+  "crew_size": {
+   "status": "reported",
+   "value": 8,
+   "unit": "person",
+   "locator": "Section 2.4"
+  },
+  "crew_rotation": {
+   "status": "reported",
+   "text": "Two groups of four crew in three phases of 60, 200, and 105 days, plus a five-day extension.",
+   "locator": "Section 2.4"
+  }
+ },
+ "closure": {
+  "value": {
+   "status": "reported",
+   "value": 98.2,
+   "unit": "percent",
+   "locator": "Section 3.6"
+  },
+  "definition": {
+   "status": "not_reported",
+   "note": "The text refers to a formula in two cited works and does not write it out. Based on one automated read of version 1 of the preprint."
+  }
+ },
+ "regeneration": {
+  "oxygen": {
+   "status": "reported",
+   "value": 100,
+   "unit": "percent",
+   "locator": "Section 3.6"
+  },
+  "water": {
+   "status": "reported",
+   "value": 100,
+   "unit": "percent",
+   "locator": "Section 3.3"
+  },
+  "food": {
+   "status": "reported",
+   "value": 73,
+   "unit": "percent",
+   "locator": "Section 3.2",
+   "basis": "dry weight"
+  }
+ },
+ "mass_inventory": {
+  "resupply": {
+   "status": "reported",
+   "text": "No external water or oxygen input. Exogenous food and condiments are mentioned without masses.",
+   "locator": "Sections 3.1.1, 3.3, 3.4"
+  },
+  "exports": {
+   "status": "not_reported",
+   "note": "Stored fermentation solids and urine residue are described, export masses are not. Based on one automated read of version 1 of the preprint."
+  }
+ },
+ "biological_components": {
+  "planting_area": {
+   "status": "reported",
+   "value": 120,
+   "unit": "m2",
+   "locator": "Section 2.3"
+  },
+  "species_count": {
+   "status": "reported",
+   "value": 35,
+   "unit": "count",
+   "locator": "Section 2.3"
+  },
+  "species_list": {
+   "status": "reported",
+   "text": "35 species: five food crops, 29 vegetables, and one fruit. Names are in supplementary Table S1.",
+   "locator": "Section 2.3"
+  }
+ },
+ "methods": {
+  "measurement_methods": {
+   "status": "reported",
+   "text": "Oxygen and carbon dioxide by FGD10B sensors logged by the control system. Crew energy expenditure from accelerometers. Waste carbon dioxide from carbon content before and after fermentation. Methods for water, biomass, and waste masses are not stated.",
+   "locator": "Sections 2.4, 3.4, 3.5"
+  },
+  "uncertainty_treatment": {
+   "status": "not_reported",
+   "note": "Plus-or-minus values and ranges appear without definition. No statistical treatment is described. Based on one automated read of version 1 of the preprint."
+  }
+ },
+ "data_availability": {
+  "status": "not_reported",
+  "note": "No data availability statement. Based on one automated read of version 1 of the preprint."
+ }
+}

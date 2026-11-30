@@ -2,3 +2,5 @@ experiment_id,facility_id,name,duration_days,crew_size,source_id,locator,notes
 E001,F001,Lunar Palace 365,370,8,S001,Abstract and Section 2.4,"Two groups of four crew in three phases of 60, 200, and 105 days plus a five-day extension."
 E002,F002,Biosphere 2 first closure,,8,S003,1. Introduction,"Source gives 1991 to 1993 and two years; duration in days is not stated."
 E003,F006,LMLSTP 91-day test,91,4,S002,Introduction,
+E004,F003,BIOS-3 180-day experiment,180,3,S007,BIOS-3 page,"Source gives 1972 to 1973 and describes this as the longest of 10 crewed closure experiments."
+E005,F001,Lunar Palace 1 105-day experiment,105,,S006,Abstract,"Carried out February through May 2014. Crew size is not stated in the abstract."

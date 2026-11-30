@@ -16,3 +16,27 @@ M0014,experiment,E001,co2_from_waste_processing,670,g/day,solid waste fermentati
 M0015,facility,F002,enclosure_area,12700,m2,,S003,1. Introduction,machine_verified,2026-11-29,Secondary source.
 M0016,facility,F002,energy_input_mean,700,kW,,S003,1. Introduction,machine_verified,2026-11-29,Secondary source.
 M0017,facility,F002,energy_input_peak,1500,kW,,S003,1. Introduction,machine_extracted,2026-11-29,Secondary source.
+M0018,facility,F007,planting_area,20,m2,,S005,Biomass Production Chamber slide,machine_verified,2026-11-29,
+M0019,facility,F007,total_volume,113,m3,,S005,Biomass Production Chamber slide,machine_extracted,2026-11-29,
+M0020,crop,C001,radiation_use_efficiency,0.59,g/mol,NASA Biomass Production Chamber tests,S004,Text citing Wheeler et al. 2008,machine_verified,2026-11-29,Secondary report of Wheeler et al. 2008.
+M0021,crop,C002,radiation_use_efficiency,0.43,g/mol,NASA Biomass Production Chamber tests,S004,Text citing Wheeler et al. 2008,machine_verified,2026-11-29,Secondary report of Wheeler et al. 2008.
+M0022,crop,C003,radiation_use_efficiency,0.46,g/mol,NASA Biomass Production Chamber tests,S004,Text citing Wheeler et al. 2008,machine_verified,2026-11-29,Secondary report of Wheeler et al. 2008.
+M0023,crop,C004,radiation_use_efficiency,0.64,g/mol,NASA Biomass Production Chamber tests,S004,Text citing Wheeler et al. 2008,machine_verified,2026-11-29,Secondary report of Wheeler et al. 2008.
+M0024,crop,C005,radiation_use_efficiency,0.51,g/mol,NASA Biomass Production Chamber tests,S004,Text citing Wheeler et al. 2008,machine_verified,2026-11-29,Secondary report of Wheeler et al. 2008.
+M0025,crop,C001,total_biomass_productivity_min,23,g/m2/day,NASA Biomass Production Chamber tests,S004,Section on Biomass Production Chamber yields,machine_verified,2026-11-29,
+M0026,crop,C001,total_biomass_productivity_max,40,g/m2/day,NASA Biomass Production Chamber tests,S004,Section on Biomass Production Chamber yields,machine_verified,2026-11-29,
+M0027,crop,C002,total_biomass_productivity_min,10,g/m2/day,NASA Biomass Production Chamber tests,S004,Section on Biomass Production Chamber yields,machine_verified,2026-11-29,
+M0028,crop,C002,total_biomass_productivity_max,16,g/m2/day,NASA Biomass Production Chamber tests,S004,Section on Biomass Production Chamber yields,machine_verified,2026-11-29,
+M0029,crop,C003,total_biomass_productivity_min,6,g/m2/day,NASA Biomass Production Chamber tests,S004,Section on Biomass Production Chamber yields,machine_extracted,2026-11-29,
+M0030,crop,C003,total_biomass_productivity_max,8,g/m2/day,NASA Biomass Production Chamber tests,S004,Section on Biomass Production Chamber yields,machine_extracted,2026-11-29,
+M0031,crop,C004,total_biomass_productivity_min,22,g/m2/day,NASA Biomass Production Chamber tests,S004,Section on Biomass Production Chamber yields,machine_extracted,2026-11-29,
+M0032,crop,C004,total_biomass_productivity_max,33,g/m2/day,NASA Biomass Production Chamber tests,S004,Section on Biomass Production Chamber yields,machine_extracted,2026-11-29,
+M0033,crop,C005,total_biomass_productivity_min,13,g/m2/day,NASA Biomass Production Chamber tests,S004,Section on Biomass Production Chamber yields,machine_extracted,2026-11-29,
+M0034,crop,C005,total_biomass_productivity_max,20,g/m2/day,NASA Biomass Production Chamber tests,S004,Section on Biomass Production Chamber yields,machine_extracted,2026-11-29,
+M0035,facility,F001,leak_rate,0.043,percent/day,at normal pressure,S001,Section 2.1,machine_extracted,2026-11-29,Measurement method not stated in the source.
+M0036,experiment,E001,oxygen_concentration_mean,20.71,percent,whole experiment,S001,Section 3.1.1,machine_extracted,2026-11-29,Reported range 20.11 to 21.52 percent.
+M0037,experiment,E001,carbon_dioxide_concentration_mean,1241,ppm,whole experiment,S001,Section 3.1.1,machine_extracted,2026-11-29,Reported range 246 to 4131 ppm.
+M0038,experiment,E001,urine_recovery,99.7,percent,whole experiment,S001,Section 3.6,machine_extracted,2026-11-29,
+M0039,experiment,E001,solid_waste_recovery,67,percent,whole experiment,S001,Section 3.6,machine_extracted,2026-11-29,
+M0040,facility,F003,total_volume,315,m3,,S008,Abstract,machine_extracted,2026-11-29,The indexed abstract prints the unit as m2.
+M0041,experiment,E005,food_regeneration,55,percent,whole experiment,S006,Abstract,machine_verified,2026-11-29,Basis not stated in the abstract.

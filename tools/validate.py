@@ -23,21 +23,24 @@ SCHEMA: dict[str, dict[str, bool]] = {
                    "source_id": True, "locator": True},
     "experiments": {"experiment_id": True, "facility_id": True, "name": True, "duration_days": False,
                     "crew_size": False, "source_id": True, "locator": True, "notes": False},
+    "crops": {"crop_id": True, "common_name": True, "scientific_name": True},
     "quantities": {"quantity": True, "definition": True, "allowed_units": True},
     "measurements": {"measurement_id": True, "entity_type": True, "entity_id": True, "quantity": True,
                      "value": True, "unit": True, "basis": False, "source_id": True, "locator": True,
                      "verification": True, "extracted_on": True, "notes": False},
 }
 ID_PATTERN = {"sources": ("source_id", r"S\d{3,}"), "facilities": ("facility_id", r"F\d{3,}"),
-              "experiments": ("experiment_id", r"E\d{3,}"), "measurements": ("measurement_id", r"M\d{4,}"),
+              "experiments": ("experiment_id", r"E\d{3,}"), "crops": ("crop_id", r"C\d{3,}"), "measurements": ("measurement_id", r"M\d{4,}"),
               "quantities": ("quantity", r"[a-z][a-z0-9_]*")}
-SOURCE_TYPES = {"primary", "review", "perspective", "encyclopedia", "report", "thesis", "dataset"}
-BIB_STATUS = {"complete", "doi_only"}
+SOURCE_TYPES = {"primary", "review", "perspective", "encyclopedia", "report", "thesis", "dataset", "presentation"}
+# complete: full citation confirmed. doi_only: identifier only.
+# incomplete: title and identifier confirmed, author list not confirmed.
+BIB_STATUS = {"complete", "doi_only", "incomplete"}
 # machine_extracted: one automated read. machine_verified: two independent
 # automated reads agree. human_checked: a person compared the row with the source.
 VERIFICATION = {"machine_extracted", "machine_verified", "human_checked", "author_confirmed"}
 HUMAN_LEVELS = {"human_checked", "author_confirmed"}
-ENTITY_TYPES = {"facility": "facilities", "experiment": "experiments"}
+ENTITY_TYPES = {"facility": "facilities", "experiment": "experiments", "crop": "crops"}
 
 
 def read_table(path: Path) -> tuple[list[str], list[dict[str, str]]]:
@@ -104,8 +107,8 @@ def validate(data_dir: Path) -> tuple[list[str], list[str]]:
             errors.append(f"{where}: source_type must be one of {sorted(SOURCE_TYPES)}")
         if r["bibliographic_status"] not in BIB_STATUS:
             errors.append(f"{where}: bibliographic_status must be one of {sorted(BIB_STATUS)}")
-        elif r["bibliographic_status"] == "doi_only":
-            warnings.append(f"{where}: {r['source_id']} has an incomplete citation (doi_only)")
+        elif r["bibliographic_status"] != "complete":
+            warnings.append(f"{where}: {r['source_id']} has an incomplete citation ({r['bibliographic_status']})")
         if not re.fullmatch(r"\d{4}", r["year"]):
             errors.append(f"{where}: year must be four digits")
         if not r["doi"] and not r["url"]:

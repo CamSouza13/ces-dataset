@@ -15,3 +15,12 @@ feces_production_fresh,Fresh feces produced,g/person/day|kg/person/day
 co2_from_waste_processing,Carbon dioxide released to the atmosphere by solid waste processing,g/day|kg/day
 energy_input_mean,Average external energy input,kW
 energy_input_peak,Peak external energy input,kW
+radiation_use_efficiency,Dry biomass produced per mole of photosynthetically active photons,g/mol
+total_biomass_productivity_min,Lower end of the reported range of total dry biomass productivity,g/m2/day
+total_biomass_productivity_max,Upper end of the reported range of total dry biomass productivity,g/m2/day
+leak_rate,Gas leakage rate of the enclosure,percent/day
+oxygen_concentration_mean,Mean atmospheric oxygen concentration over the experiment,percent
+carbon_dioxide_concentration_mean,Mean atmospheric carbon dioxide concentration over the experiment,ppm
+urine_recovery,Share of urine recycled inside the system,percent
+solid_waste_recovery,Share of solid waste recycled inside the system,percent
+food_regeneration,Share of crew food regenerated inside the system with basis as stated by the source,percent
