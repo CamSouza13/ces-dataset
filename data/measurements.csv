@@ -1,0 +1,18 @@
+measurement_id,entity_type,entity_id,quantity,value,unit,basis,source_id,locator,verification,extracted_on,notes
+M0001,facility,F001,total_area,160,m2,,S001,Section 2.1,machine_verified,2026-11-29,
+M0002,facility,F001,total_volume,500,m3,,S001,Section 2.1,machine_verified,2026-11-29,
+M0003,experiment,E001,planting_area,120,m2,,S001,Section 2.3,machine_verified,2026-11-29,
+M0004,experiment,E001,crop_species_count,35,count,,S001,Section 2.3,machine_verified,2026-11-29,
+M0005,experiment,E001,material_closure,98.2,percent,whole experiment,S001,Section 3.6,machine_verified,2026-11-29,
+M0006,experiment,E001,oxygen_regeneration,100,percent,whole experiment,S001,Section 3.6,machine_verified,2026-11-29,
+M0007,experiment,E001,water_regeneration,100,percent,whole experiment,S001,Section 3.3,machine_verified,2026-11-29,
+M0008,experiment,E001,food_regeneration_dry,73,percent,whole experiment,S001,Section 3.2,machine_verified,2026-11-29,
+M0009,experiment,E001,food_regeneration_fresh,83,percent,whole experiment,S001,Section 3.2,machine_verified,2026-11-29,
+M0010,experiment,E001,water_consumption,18.59,kg/person/day,mean per crew member,S001,Section 3.3,machine_verified,2026-11-29,
+M0011,experiment,E001,water_consumption,74.37,kg/day,per four-person crew group,S001,Section 3.3,machine_verified,2026-11-29,
+M0012,experiment,E001,urine_production,1783,g/person/day,mean per crew member,S001,Section 3.4,machine_verified,2026-11-29,
+M0013,experiment,E001,feces_production_fresh,195,g/person/day,mean per crew member,S001,Section 3.4,machine_verified,2026-11-29,
+M0014,experiment,E001,co2_from_waste_processing,670,g/day,solid waste fermentation,S001,Section 3.4,machine_verified,2026-11-29,
+M0015,facility,F002,enclosure_area,12700,m2,,S003,1. Introduction,machine_verified,2026-11-29,Secondary source.
+M0016,facility,F002,energy_input_mean,700,kW,,S003,1. Introduction,machine_verified,2026-11-29,Secondary source.
+M0017,facility,F002,energy_input_peak,1500,kW,,S003,1. Introduction,machine_extracted,2026-11-29,Secondary source.

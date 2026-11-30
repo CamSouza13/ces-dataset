@@ -1,0 +1,7 @@
+facility_id,name,country,institution,source_id,locator
+F001,Lunar Palace 1,China,Beihang University,S001,Section 2.1
+F002,Biosphere 2,USA,,S002,Introduction
+F003,BIOS-3,Russia,,S002,Introduction
+F004,Closed Ecology Experiment Facility (CEEF),Japan,,S002,Introduction
+F005,MELiSSA Pilot Plant,Spain,,S002,Introduction
+F006,Lunar-Mars Life Support Test Project (LMLSTP),USA,NASA Johnson Space Center,S002,Introduction

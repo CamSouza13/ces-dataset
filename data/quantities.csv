@@ -1,0 +1,17 @@
+quantity,definition,allowed_units
+total_area,Total floor area of the facility,m2
+total_volume,Total enclosed volume of the facility,m3
+planting_area,Total plant cultivation area,m2
+enclosure_area,Footprint area of the enclosure,m2
+crop_species_count,Number of plant species cultivated,count
+material_closure,System material closure degree as reported by the source,percent
+oxygen_regeneration,Share of crew oxygen demand regenerated inside the system,percent
+water_regeneration,Share of crew water demand regenerated inside the system,percent
+food_regeneration_dry,Share of crew food regenerated inside the system on a dry-weight basis,percent
+food_regeneration_fresh,Share of crew food regenerated inside the system on a fresh-weight basis,percent
+water_consumption,Water consumed,kg/person/day|kg/day
+urine_production,Urine produced,g/person/day|kg/person/day
+feces_production_fresh,Fresh feces produced,g/person/day|kg/person/day
+co2_from_waste_processing,Carbon dioxide released to the atmosphere by solid waste processing,g/day|kg/day
+energy_input_mean,Average external energy input,kW
+energy_input_peak,Peak external energy input,kW

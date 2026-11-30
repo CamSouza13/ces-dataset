@@ -1,0 +1,4 @@
+experiment_id,facility_id,name,duration_days,crew_size,source_id,locator,notes
+E001,F001,Lunar Palace 365,370,8,S001,Abstract and Section 2.4,"Two groups of four crew in three phases of 60, 200, and 105 days plus a five-day extension."
+E002,F002,Biosphere 2 first closure,,8,S003,1. Introduction,"Source gives 1991 to 1993 and two years; duration in days is not stated."
+E003,F006,LMLSTP 91-day test,91,4,S002,Introduction,
