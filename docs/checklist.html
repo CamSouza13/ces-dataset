@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reporting checklist</title>
+<style>
+:root{--fg:#1a1a1a;--mut:#5c5c5c;--line:#d0d0d0;--bg:#fff;--soft:#f4f4f2;--bad:#8a1c1c;--ok:#1d5b2e}
+*{box-sizing:border-box}body{font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--fg);background:var(--bg);margin:0}
+main{max-width:960px;margin:0 auto;padding:24px 20px 60px}h1{font-size:24px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px}
+p.lead{color:var(--mut);margin:0 0 18px}label{display:block;font-size:13px;color:var(--mut);margin:10px 0 3px}
+input,select,textarea{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:4px;width:100%;background:#fff;color:var(--fg)}
+textarea{font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;min-height:150px}
+button{font:inherit;padding:7px 14px;border:1px solid var(--fg);border-radius:4px;background:var(--fg);color:#fff;cursor:pointer;margin:10px 8px 0 0}
+button.alt{background:#fff;color:var(--fg)}table{border-collapse:collapse;width:100%;margin:8px 0;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:5px 10px;border-bottom:1px solid var(--line);font-size:14px}th{font-weight:600;background:var(--soft)}
+td.num,th.num{text-align:right}.error{color:var(--bad);margin:10px 0;font-weight:600}.note{color:var(--mut);font-size:13px}
+.warn{color:var(--bad)}.pass{color:var(--ok);font-weight:600}.fail{color:var(--bad);font-weight:600}
+nav.tabs button{background:#fff;color:var(--fg);margin:0 6px 12px 0}nav.tabs button.on{background:var(--fg);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 16px}.hide{display:none}
+@media print{button,nav.tabs,.noprint{display:none!important}main{padding:0}textarea{display:none}}
+fieldset{border:1px solid var(--line);border-radius:4px;margin:14px 0;padding:6px 14px 12px}legend{font-weight:600;padding:0 6px;text-transform:capitalize}
+.item{display:grid;grid-template-columns:190px 1fr;gap:4px 12px;align-items:start;padding:7px 0;border-bottom:1px solid var(--soft)}
+.item>span{font-size:14px;padding-top:6px;text-transform:capitalize}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px}
+#score{font-size:17px;font-weight:600;margin:14px 0 0}#md{min-height:220px}
+</style></head><body><main>
+<h1>Reporting checklist</h1>
+<p class="lead">Fill in what a study reports. Blank items are recorded as not reported. The page scores completeness and exports a table for a supplement and a JSON record. Draft standard, version 0.1. Nothing is uploaded.</p>
+<div class="grid"><div><label for="standard">System type</label><select id="standard"></select></div></div>
+<h2>Sources</h2>
+<div class="row"><input id="citation" placeholder="Citation of the study (required)" aria-label="Citation"><input id="doi" placeholder="DOI (optional)" aria-label="DOI"></div>
+<form id="form"></form>
+<p id="score" aria-live="polite"></p>
+<div id="error" class="error" role="alert"></div>
+<button id="json">Download JSON</button><button class="alt" id="copy">Copy table</button><button class="alt" id="print">Print</button>
+<h2>Supplement table (Markdown)</h2>
+<textarea id="md" readonly></textarea>
+<p class="note">The JSON record validates against the schemas in <code>standard/</code> and can be checked with <code>tools/check_report.py</code>.</p>
+</main>
+<script id="schemas" type="application/json">[{"key": "ces", "label": "Closed ecological system (MI-CES)", "schema": {"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "MI-CES report, draft 0.1", "description": "Minimum Information about a Closed Ecological System experiment. Every item is either reported with a value or explicitly marked not_reported.", "$defs": {"numeric_item": {"oneOf": [{"type": "object", "required": ["status", "value", "unit"], "additionalProperties": false, "properties": {"status": {"const": "reported"}, "value": {"type": "number"}, "unit": {"type": "string", "minLength": 1}, "method": {"type": "string"}, "uncertainty": {"type": "number", "minimum": 0}, "basis": {"type": "string"}, "locator": {"type": "string"}}}, {"type": "object", "required": ["status"], "additionalProperties": false, "properties": {"status": {"enum": ["not_reported", "not_extracted"]}, "note": {"type": "string"}}}]}, "text_item": {"oneOf": [{"type": "object", "required": ["status", "text"], "additionalProperties": false, "properties": {"status": {"const": "reported"}, "text": {"type": "string", "minLength": 1}, "locator": {"type": "string"}}}, {"type": "object", "required": ["status"], "additionalProperties": false, "properties": {"status": {"enum": ["not_reported", "not_extracted"]}, "note": {"type": "string"}}}]}}, "type": "object", "required": ["standard_version", "sources", "facility", "experiment", "closure", "regeneration", "mass_inventory", "biological_components", "methods", "data_availability"], "additionalProperties": false, "properties": {"standard_version": {"const": "0.1"}, "sources": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["citation"], "additionalProperties": false, "properties": {"citation": {"type": "string", "minLength": 1}, "doi": {"type": "string"}, "url": {"type": "string"}}}}, "facility": {"type": "object", "required": ["name", "institution", "country", "enclosed_volume", "floor_area", "leak_rate", "atmosphere"], "additionalProperties": false, "properties": {"name": {"type": "string", "minLength": 1}, "institution": {"type": "string"}, "country": {"type": "string"}, "enclosed_volume": {"$ref": "#/$defs/numeric_item"}, "floor_area": {"$ref": "#/$defs/numeric_item"}, "leak_rate": {"$ref": "#/$defs/numeric_item"}, "atmosphere": {"$ref": "#/$defs/text_item"}}}, "experiment": {"type": "object", "required": ["name", "duration", "dates", "crew_size", "crew_rotation"], "additionalProperties": false, "properties": {"name": {"type": "string", "minLength": 1}, "duration": {"$ref": "#/$defs/numeric_item"}, "dates": {"$ref": "#/$defs/text_item"}, "crew_size": {"$ref": "#/$defs/numeric_item"}, "crew_rotation": {"$ref": "#/$defs/text_item"}}}, "closure": {"type": "object", "required": ["value", "definition"], "additionalProperties": false, "properties": {"value": {"$ref": "#/$defs/numeric_item"}, "definition": {"$ref": "#/$defs/text_item"}}}, "regeneration": {"type": "object", "required": ["oxygen", "water", "food"], "additionalProperties": false, "properties": {"oxygen": {"$ref": "#/$defs/numeric_item"}, "water": {"$ref": "#/$defs/numeric_item"}, "food": {"$ref": "#/$defs/numeric_item"}}}, "mass_inventory": {"type": "object", "required": ["resupply", "exports"], "additionalProperties": false, "properties": {"resupply": {"$ref": "#/$defs/text_item"}, "exports": {"$ref": "#/$defs/text_item"}}}, "biological_components": {"type": "object", "required": ["planting_area", "species_count", "species_list"], "additionalProperties": false, "properties": {"planting_area": {"$ref": "#/$defs/numeric_item"}, "species_count": {"$ref": "#/$defs/numeric_item"}, "species_list": {"$ref": "#/$defs/text_item"}}}, "methods": {"type": "object", "required": ["measurement_methods", "uncertainty_treatment"], "additionalProperties": false, "properties": {"measurement_methods": {"$ref": "#/$defs/text_item"}, "uncertainty_treatment": {"$ref": "#/$defs/text_item"}}}, "data_availability": {"$ref": "#/$defs/text_item"}}}}, {"key": "hydroponic", "label": "Hydroponic system", "schema": {"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "Minimum information about a hydroponic or vertical farming experiment, draft 0.1", "description": "Every item is either reported with a value or explicitly marked not_reported.", "$defs": {"numeric_item": {"oneOf": [{"type": "object", "required": ["status", "value", "unit"], "additionalProperties": false, "properties": {"status": {"const": "reported"}, "value": {"type": "number"}, "unit": {"type": "string", "minLength": 1}, "method": {"type": "string"}, "uncertainty": {"type": "number", "minimum": 0}, "basis": {"type": "string"}, "locator": {"type": "string"}}}, {"type": "object", "required": ["status"], "additionalProperties": false, "properties": {"status": {"enum": ["not_reported", "not_extracted"]}, "note": {"type": "string"}}}]}, "text_item": {"oneOf": [{"type": "object", "required": ["status", "text"], "additionalProperties": false, "properties": {"status": {"const": "reported"}, "text": {"type": "string", "minLength": 1}, "locator": {"type": "string"}}}, {"type": "object", "required": ["status"], "additionalProperties": false, "properties": {"status": {"enum": ["not_reported", "not_extracted"]}, "note": {"type": "string"}}}]}}, "type": "object", "required": ["standard", "standard_version", "sources", "system", "environment", "nutrient_solution", "crop", "yield", "resources", "methods", "data_availability"], "additionalProperties": false, "properties": {"standard": {"const": "hydroponic"}, "standard_version": {"const": "0.1"}, "sources": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["citation"], "additionalProperties": false, "properties": {"citation": {"type": "string", "minLength": 1}, "doi": {"type": "string"}, "url": {"type": "string"}}}}, "system": {"type": "object", "required": ["name", "institution", "country", "system_type", "growing_area", "solution_volume"], "additionalProperties": false, "properties": {"name": {"type": "string", "minLength": 1}, "institution": {"type": "string", "minLength": 1}, "country": {"type": "string", "minLength": 1}, "system_type": {"$ref": "#/$defs/text_item"}, "growing_area": {"$ref": "#/$defs/numeric_item"}, "solution_volume": {"$ref": "#/$defs/numeric_item"}}}, "environment": {"type": "object", "required": ["air_temperature", "relative_humidity", "carbon_dioxide", "photoperiod", "ppfd", "light_source"], "additionalProperties": false, "properties": {"air_temperature": {"$ref": "#/$defs/text_item"}, "relative_humidity": {"$ref": "#/$defs/text_item"}, "carbon_dioxide": {"$ref": "#/$defs/numeric_item"}, "photoperiod": {"$ref": "#/$defs/numeric_item"}, "ppfd": {"$ref": "#/$defs/numeric_item"}, "light_source": {"$ref": "#/$defs/text_item"}}}, "nutrient_solution": {"type": "object", "required": ["recipe", "electrical_conductivity", "ph", "replacement_policy", "water_source"], "additionalProperties": false, "properties": {"recipe": {"$ref": "#/$defs/text_item"}, "electrical_conductivity": {"$ref": "#/$defs/numeric_item"}, "ph": {"$ref": "#/$defs/numeric_item"}, "replacement_policy": {"$ref": "#/$defs/text_item"}, "water_source": {"$ref": "#/$defs/text_item"}}}, "crop": {"type": "object", "required": ["species_and_cultivar", "planting_density", "cycle_length"], "additionalProperties": false, "properties": {"species_and_cultivar": {"$ref": "#/$defs/text_item"}, "planting_density": {"$ref": "#/$defs/numeric_item"}, "cycle_length": {"$ref": "#/$defs/numeric_item"}}}, "yield": {"type": "object", "required": ["fresh_yield", "dry_yield", "harvest_index"], "additionalProperties": false, "properties": {"fresh_yield": {"$ref": "#/$defs/numeric_item"}, "dry_yield": {"$ref": "#/$defs/numeric_item"}, "harvest_index": {"$ref": "#/$defs/numeric_item"}}}, "resources": {"type": "object", "required": ["water_use", "energy_use", "nutrient_use"], "additionalProperties": false, "properties": {"water_use": {"$ref": "#/$defs/numeric_item"}, "energy_use": {"$ref": "#/$defs/numeric_item"}, "nutrient_use": {"$ref": "#/$defs/text_item"}}}, "methods": {"type": "object", "required": ["measurement_methods", "uncertainty_treatment", "replication"], "additionalProperties": false, "properties": {"measurement_methods": {"$ref": "#/$defs/text_item"}, "uncertainty_treatment": {"$ref": "#/$defs/text_item"}, "replication": {"$ref": "#/$defs/text_item"}}}, "data_availability": {"$ref": "#/$defs/text_item"}}}}, {"key": "ras", "label": "Recirculating aquaculture system", "schema": {"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "Minimum information about a recirculating aquaculture experiment, draft 0.1", "description": "Every item is either reported with a value or explicitly marked not_reported.", "$defs": {"numeric_item": {"oneOf": [{"type": "object", "required": ["status", "value", "unit"], "additionalProperties": false, "properties": {"status": {"const": "reported"}, "value": {"type": "number"}, "unit": {"type": "string", "minLength": 1}, "method": {"type": "string"}, "uncertainty": {"type": "number", "minimum": 0}, "basis": {"type": "string"}, "locator": {"type": "string"}}}, {"type": "object", "required": ["status"], "additionalProperties": false, "properties": {"status": {"enum": ["not_reported", "not_extracted"]}, "note": {"type": "string"}}}]}, "text_item": {"oneOf": [{"type": "object", "required": ["status", "text"], "additionalProperties": false, "properties": {"status": {"const": "reported"}, "text": {"type": "string", "minLength": 1}, "locator": {"type": "string"}}}, {"type": "object", "required": ["status"], "additionalProperties": false, "properties": {"status": {"enum": ["not_reported", "not_extracted"]}, "note": {"type": "string"}}}]}}, "type": "object", "required": ["standard", "standard_version", "sources", "system", "stock", "feed", "treatment", "water_quality", "performance", "resources", "methods", "data_availability"], "additionalProperties": false, "properties": {"standard": {"const": "ras"}, "standard_version": {"const": "0.1"}, "sources": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["citation"], "additionalProperties": false, "properties": {"citation": {"type": "string", "minLength": 1}, "doi": {"type": "string"}, "url": {"type": "string"}}}}, "system": {"type": "object", "required": ["name", "institution", "country", "culture_volume", "total_volume", "water_exchange"], "additionalProperties": false, "properties": {"name": {"type": "string", "minLength": 1}, "institution": {"type": "string", "minLength": 1}, "country": {"type": "string", "minLength": 1}, "culture_volume": {"$ref": "#/$defs/numeric_item"}, "total_volume": {"$ref": "#/$defs/numeric_item"}, "water_exchange": {"$ref": "#/$defs/numeric_item"}}}, "stock": {"type": "object", "required": ["species", "stocking_density", "initial_weight", "final_weight", "mortality"], "additionalProperties": false, "properties": {"species": {"$ref": "#/$defs/text_item"}, "stocking_density": {"$ref": "#/$defs/numeric_item"}, "initial_weight": {"$ref": "#/$defs/numeric_item"}, "final_weight": {"$ref": "#/$defs/numeric_item"}, "mortality": {"$ref": "#/$defs/numeric_item"}}}, "feed": {"type": "object", "required": ["feed_rate", "protein_content", "feed_type"], "additionalProperties": false, "properties": {"feed_rate": {"$ref": "#/$defs/numeric_item"}, "protein_content": {"$ref": "#/$defs/numeric_item"}, "feed_type": {"$ref": "#/$defs/text_item"}}}, "treatment": {"type": "object", "required": ["biofilter_type", "biofilter_media", "media_volume", "solids_removal", "oxygenation"], "additionalProperties": false, "properties": {"biofilter_type": {"$ref": "#/$defs/text_item"}, "biofilter_media": {"$ref": "#/$defs/text_item"}, "media_volume": {"$ref": "#/$defs/numeric_item"}, "solids_removal": {"$ref": "#/$defs/text_item"}, "oxygenation": {"$ref": "#/$defs/text_item"}}}, "water_quality": {"type": "object", "required": ["temperature", "total_ammonia_nitrogen", "nitrite_nitrogen", "nitrate_nitrogen", "dissolved_oxygen", "ph", "alkalinity", "carbon_dioxide"], "additionalProperties": false, "properties": {"temperature": {"$ref": "#/$defs/numeric_item"}, "total_ammonia_nitrogen": {"$ref": "#/$defs/numeric_item"}, "nitrite_nitrogen": {"$ref": "#/$defs/numeric_item"}, "nitrate_nitrogen": {"$ref": "#/$defs/numeric_item"}, "dissolved_oxygen": {"$ref": "#/$defs/numeric_item"}, "ph": {"$ref": "#/$defs/numeric_item"}, "alkalinity": {"$ref": "#/$defs/numeric_item"}, "carbon_dioxide": {"$ref": "#/$defs/numeric_item"}}}, "performance": {"type": "object", "required": ["duration", "feed_conversion_ratio", "specific_growth_rate"], "additionalProperties": false, "properties": {"duration": {"$ref": "#/$defs/numeric_item"}, "feed_conversion_ratio": {"$ref": "#/$defs/numeric_item"}, "specific_growth_rate": {"$ref": "#/$defs/numeric_item"}}}, "resources": {"type": "object", "required": ["energy_use", "water_use"], "additionalProperties": false, "properties": {"energy_use": {"$ref": "#/$defs/numeric_item"}, "water_use": {"$ref": "#/$defs/numeric_item"}}}, "methods": {"type": "object", "required": ["measurement_methods", "uncertainty_treatment", "replication"], "additionalProperties": false, "properties": {"measurement_methods": {"$ref": "#/$defs/text_item"}, "uncertainty_treatment": {"$ref": "#/$defs/text_item"}, "replication": {"$ref": "#/$defs/text_item"}}}, "data_availability": {"$ref": "#/$defs/text_item"}}}}, {"key": "aquaponic", "label": "Aquaponic system", "schema": {"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "Minimum information about an aquaponic experiment, draft 0.1", "description": "Every item is either reported with a value or explicitly marked not_reported.", "$defs": {"numeric_item": {"oneOf": [{"type": "object", "required": ["status", "value", "unit"], "additionalProperties": false, "properties": {"status": {"const": "reported"}, "value": {"type": "number"}, "unit": {"type": "string", "minLength": 1}, "method": {"type": "string"}, "uncertainty": {"type": "number", "minimum": 0}, "basis": {"type": "string"}, "locator": {"type": "string"}}}, {"type": "object", "required": ["status"], "additionalProperties": false, "properties": {"status": {"enum": ["not_reported", "not_extracted"]}, "note": {"type": "string"}}}]}, "text_item": {"oneOf": [{"type": "object", "required": ["status", "text"], "additionalProperties": false, "properties": {"status": {"const": "reported"}, "text": {"type": "string", "minLength": 1}, "locator": {"type": "string"}}}, {"type": "object", "required": ["status"], "additionalProperties": false, "properties": {"status": {"enum": ["not_reported", "not_extracted"]}, "note": {"type": "string"}}}]}}, "type": "object", "required": ["standard", "standard_version", "sources", "system", "fish", "plants", "coupling_metrics", "water_quality", "nutrient_budget", "methods", "data_availability"], "additionalProperties": false, "properties": {"standard": {"const": "aquaponic"}, "standard_version": {"const": "0.1"}, "sources": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["citation"], "additionalProperties": false, "properties": {"citation": {"type": "string", "minLength": 1}, "doi": {"type": "string"}, "url": {"type": "string"}}}}, "system": {"type": "object", "required": ["name", "institution", "country", "coupling", "fish_volume", "plant_area", "hydroponic_type"], "additionalProperties": false, "properties": {"name": {"type": "string", "minLength": 1}, "institution": {"type": "string", "minLength": 1}, "country": {"type": "string", "minLength": 1}, "coupling": {"$ref": "#/$defs/text_item"}, "fish_volume": {"$ref": "#/$defs/numeric_item"}, "plant_area": {"$ref": "#/$defs/numeric_item"}, "hydroponic_type": {"$ref": "#/$defs/text_item"}}}, "fish": {"type": "object", "required": ["species", "stocking_density", "feed_rate", "protein_content", "feed_conversion_ratio"], "additionalProperties": false, "properties": {"species": {"$ref": "#/$defs/text_item"}, "stocking_density": {"$ref": "#/$defs/numeric_item"}, "feed_rate": {"$ref": "#/$defs/numeric_item"}, "protein_content": {"$ref": "#/$defs/numeric_item"}, "feed_conversion_ratio": {"$ref": "#/$defs/numeric_item"}}}, "plants": {"type": "object", "required": ["species_and_cultivar", "planting_density", "yield"], "additionalProperties": false, "properties": {"species_and_cultivar": {"$ref": "#/$defs/text_item"}, "planting_density": {"$ref": "#/$defs/numeric_item"}, "yield": {"$ref": "#/$defs/numeric_item"}}}, "coupling_metrics": {"type": "object", "required": ["feed_per_plant_area", "water_exchange", "nutrient_supplementation"], "additionalProperties": false, "properties": {"feed_per_plant_area": {"$ref": "#/$defs/numeric_item"}, "water_exchange": {"$ref": "#/$defs/numeric_item"}, "nutrient_supplementation": {"$ref": "#/$defs/text_item"}}}, "water_quality": {"type": "object", "required": ["total_ammonia_nitrogen", "nitrite_nitrogen", "nitrate_nitrogen", "ph", "dissolved_oxygen", "electrical_conductivity"], "additionalProperties": false, "properties": {"total_ammonia_nitrogen": {"$ref": "#/$defs/numeric_item"}, "nitrite_nitrogen": {"$ref": "#/$defs/numeric_item"}, "nitrate_nitrogen": {"$ref": "#/$defs/numeric_item"}, "ph": {"$ref": "#/$defs/numeric_item"}, "dissolved_oxygen": {"$ref": "#/$defs/numeric_item"}, "electrical_conductivity": {"$ref": "#/$defs/numeric_item"}}}, "nutrient_budget": {"type": "object", "required": ["nitrogen", "phosphorus"], "additionalProperties": false, "properties": {"nitrogen": {"$ref": "#/$defs/text_item"}, "phosphorus": {"$ref": "#/$defs/text_item"}}}, "methods": {"type": "object", "required": ["measurement_methods", "uncertainty_treatment", "replication"], "additionalProperties": false, "properties": {"measurement_methods": {"$ref": "#/$defs/text_item"}, "uncertainty_treatment": {"$ref": "#/$defs/text_item"}, "replication": {"$ref": "#/$defs/text_item"}}}, "data_availability": {"$ref": "#/$defs/text_item"}}}}]</script>
+<script>/* Reporting checklist logic. Builds a report document from form answers,
+   scores its completeness, and renders a supplement table.
+   Tested against tools/check_report.py (tests/test_checklist_tool.py). */
+(function (root) {
+  "use strict";
+  var META = ["standard", "standard_version", "sources"];
+
+  function kindOf(prop) {
+    var ref = prop.$ref || "";
+    if (ref.slice(-12) === "numeric_item") return "numeric";
+    if (ref.slice(-9) === "text_item") return "text";
+    if (prop.type === "string") return "string";
+    return null;
+  }
+
+  /* Every field of a schema in document order: {path, section, key, kind}. */
+  function fields(schema) {
+    var out = [];
+    Object.keys(schema.properties).forEach(function (section) {
+      if (META.indexOf(section) >= 0) return;
+      var node = schema.properties[section], k = kindOf(node);
+      if (k) { out.push({ path: section, section: section, key: null, kind: k }); return; }
+      Object.keys(node.properties).forEach(function (key) {
+        var kk = kindOf(node.properties[key]);
+        if (!kk) throw new Error("unsupported schema node at " + section + "." + key);
+        out.push({ path: section + "." + key, section: section, key: key, kind: kk });
+      });
+    });
+    return out;
+  }
+
+  function clean(s) { return s === undefined || s === null ? "" : String(s).trim(); }
+
+  function item(field, a) {
+    a = a || {};
+    var out, extras = field.kind === "numeric" ? ["method", "basis", "locator"] : ["locator"];
+    if (field.kind === "numeric") {
+      var raw = clean(a.value), unit = clean(a.unit);
+      if (raw === "") return { status: "not_reported" };
+      var value = Number(raw);
+      if (!isFinite(value)) throw new Error(field.path + ": value is not a number");
+      if (unit === "") throw new Error(field.path + ": a unit is required with a value");
+      out = { status: "reported", value: value, unit: unit };
+      if (clean(a.uncertainty) !== "") {
+        var u = Number(a.uncertainty);
+        if (!isFinite(u) || u < 0) throw new Error(field.path + ": uncertainty must be a non-negative number");
+        out.uncertainty = u;
+      }
+    } else {
+      if (clean(a.text) === "") return { status: "not_reported" };
+      out = { status: "reported", text: clean(a.text) };
+    }
+    extras.forEach(function (k) { if (clean(a[k]) !== "") out[k] = clean(a[k]); });
+    return out;
+  }
+
+  /* answers: {path: {value, unit, uncertainty, method, basis, locator} | {text, locator} | "string"}.
+     sources: [{citation, doi, url}]. Unanswered items are marked not_reported. */
+  function assemble(schema, answers, sources) {
+    answers = answers || {};
+    var report = {};
+    if (schema.properties.standard) report.standard = schema.properties.standard.const;
+    report.standard_version = schema.properties.standard_version.const;
+    var src = (sources || []).map(function (s) {
+      var o = { citation: clean(s.citation) };
+      if (clean(s.doi)) o.doi = clean(s.doi);
+      if (clean(s.url)) o.url = clean(s.url);
+      return o;
+    }).filter(function (s) { return s.citation !== ""; });
+    if (!src.length) throw new Error("at least one source citation is required");
+    report.sources = src;
+    fields(schema).forEach(function (f) {
+      var v = f.kind === "string" ? (clean(answers[f.path]) || "Not stated") : item(f, answers[f.path]);
+      if (f.key === null) report[f.section] = v;
+      else { if (!report[f.section]) report[f.section] = {}; report[f.section][f.key] = v; }
+    });
+    return report;
+  }
+
+  function walk(node, path, out) {
+    if (node && typeof node === "object" && !Array.isArray(node)) {
+      if ("status" in node) { out.push([path, node]); return; }
+      Object.keys(node).forEach(function (k) { walk(node[k], path ? path + "." + k : k, out); });
+    }
+  }
+
+  function score(report) {
+    var body = {}, items = [], counts = { reported: 0, not_reported: 0, not_extracted: 0 }, missing = [];
+    Object.keys(report).forEach(function (k) { if (META.indexOf(k) < 0) body[k] = report[k]; });
+    walk(body, "", items);
+    items.forEach(function (p) {
+      if (p[1].status in counts) counts[p[1].status] += 1;
+      if (p[1].status !== "reported") missing.push([p[0], p[1].status]);
+    });
+    return { total: items.length, reported: counts.reported, not_reported: counts.not_reported,
+      not_extracted: counts.not_extracted, completeness: items.length ? counts.reported / items.length : 0, missing: missing };
+  }
+
+  function label(s) { return s.replace(/_/g, " "); }
+  function cell(s) { return String(s).replace(/\|/g, "\\|").replace(/\s+/g, " "); }
+
+  function markdown(report) {
+    var body = {}, items = [], s = score(report);
+    Object.keys(report).forEach(function (k) { if (META.indexOf(k) < 0) body[k] = report[k]; });
+    walk(body, "", items);
+    var lines = ["| Section | Item | Reported value | Where |", "|---|---|---|---|"];
+    items.forEach(function (p) {
+      var parts = p[0].split("."), it = p[1], v;
+      if (it.status !== "reported") v = label(it.status);
+      else if ("value" in it) v = it.value + " " + it.unit + ("uncertainty" in it ? " (± " + it.uncertainty + ")" : "") + (it.basis ? ", " + it.basis : "");
+      else v = it.text;
+      lines.push("| " + cell(label(parts[0])) + " | " + cell(label(parts[1] || parts[0])) + " | " + cell(v) + " | " + cell(it.locator || "") + " |");
+    });
+    lines.push("");
+    lines.push(s.reported + " of " + s.total + " items reported (" + Math.round(100 * s.completeness) + " percent).");
+    return lines.join("\n");
+  }
+
+  var api = { fields: fields, assemble: assemble, score: score, markdown: markdown, label: label };
+  if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Checklist = api;
+})(typeof self !== "undefined" ? self : this);
+</script>
+<script>
+(function () {
+  "use strict";
+  var S = JSON.parse(document.getElementById("schemas").textContent), $ = function (id) { return document.getElementById(id); };
+  var sel = $("standard");
+  S.forEach(function (s, i) { var o = document.createElement("option"); o.value = i; o.textContent = s.label; sel.appendChild(o); });
+  function input(path, name, ph, type) { return '<input data-path="' + path + '" data-name="' + name + '" placeholder="' + ph + '" aria-label="' + path + " " + ph + '"' + (type ? ' type="' + type + '" step="any"' : "") + ">"; }
+  function build() {
+    var schema = S[sel.value].schema, html = "", current = null;
+    Checklist.fields(schema).forEach(function (f) {
+      if (f.section !== current) { if (current !== null) html += "</fieldset>"; html += "<fieldset><legend>" + Checklist.label(f.section) + "</legend>"; current = f.section; }
+      html += '<div class="item"><span>' + Checklist.label(f.key || f.section) + '</span><div class="row">';
+      if (f.kind === "numeric") html += input(f.path, "value", "value", "number") + input(f.path, "unit", "unit") + input(f.path, "uncertainty", "uncertainty", "number") + input(f.path, "basis", "basis") + input(f.path, "locator", "page or table");
+      else if (f.kind === "text") html += input(f.path, "text", "as reported") + input(f.path, "locator", "page or table");
+      else html += input(f.path, "string", "name");
+      html += "</div></div>";
+    });
+    $("form").innerHTML = html + "</fieldset>"; update();
+  }
+  function collect() {
+    var answers = {};
+    document.querySelectorAll("#form input").forEach(function (el) {
+      if (el.dataset.name === "string") answers[el.dataset.path] = el.value;
+      else { (answers[el.dataset.path] = answers[el.dataset.path] || {})[el.dataset.name] = el.value; }
+    });
+    return Checklist.assemble(S[sel.value].schema, answers, [{ citation: $("citation").value, doi: $("doi").value }]);
+  }
+  var last = null;
+  function update() {
+    $("error").textContent = "";
+    if (!$("citation").value.trim()) { last = null; $("score").textContent = "Enter the citation of the study to begin."; $("md").value = ""; return; }
+    try {
+      last = collect(); var s = Checklist.score(last);
+      $("score").textContent = s.reported + " of " + s.total + " items reported (" + Math.round(100 * s.completeness) + " percent)";
+      $("md").value = Checklist.markdown(last);
+    } catch (e) { last = null; $("score").textContent = ""; $("md").value = ""; $("error").textContent = e.message; }
+  }
+  sel.addEventListener("change", build);
+  $("form").addEventListener("input", update); $("citation").addEventListener("input", update); $("doi").addEventListener("input", update);
+  $("json").addEventListener("click", function () {
+    update(); if (!last) return;
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(last, null, 2)], { type: "application/json" }));
+    a.download = "report-" + S[sel.value].key + ".json"; a.click();
+  });
+  $("copy").addEventListener("click", function () { $("md").select(); if (navigator.clipboard) navigator.clipboard.writeText($("md").value); });
+  $("print").addEventListener("click", function () { window.print(); });
+  build();
+})();
+</script></body></html>

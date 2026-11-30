@@ -55,6 +55,24 @@ The validator and site builder need only the Python standard library. The report
 
 `docs/index.html` is a single self-contained page with search and filters over every measurement. Open it locally, or serve it with GitHub Pages from the `docs/` folder once the repository is public.
 
+The portal has two download buttons: the rows currently shown as CSV, and all tables as JSON. It prints a citation line built from `CITATION.cff`.
+
+## Reporting checklist tool
+
+`docs/checklist.html` is a form for the four draft checklists. It scores completeness as the form is filled, exports a JSON record that validates against the schemas, and writes a Markdown table for a supplement. Rebuild it with `python tools/build_checklist.py`. The logic is in `docs/checklist.js` and is tested against `tools/check_report.py`.
+
+## Recording a human check
+
+```
+python tools/verify.py --source S001
+```
+
+The script shows each unchecked value with its source and locator and asks whether it matches. Answering `y` marks the row `human_checked`. Answering `n` leaves the value alone and adds a note. Only a person who has read the source should run it.
+
+## Archiving
+
+`.zenodo.json` holds the metadata Zenodo reads when a GitHub release is archived. No DOI has been minted.
+
 ## Adding records
 
 See `CONTRIBUTING.md` for the full rules.

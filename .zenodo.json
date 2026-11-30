@@ -1,0 +1,21 @@
+{
+  "title": "Closed ecological system experiment dataset",
+  "description": "Source-tracked tables of facility attributes and experiment results from closed ecological system, hydroponic, and aquaculture studies, with a validator, a data portal, and draft reporting checklists.",
+  "upload_type": "dataset",
+  "license": "MIT",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Souza, Cameron",
+      "affiliation": "Oregon State University",
+      "orcid": "0009-0006-0296-3697"
+    }
+  ],
+  "keywords": [
+    "closed ecological systems",
+    "bioregenerative life support",
+    "recirculating aquaculture",
+    "hydroponics",
+    "reporting standards"
+  ]
+}
